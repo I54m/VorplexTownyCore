@@ -28,6 +28,8 @@ import net.vorplex.core.towny.leaderboards.util.LeaderBoardSign;
 import net.vorplex.core.towny.leaderboards.util.LeaderboardSignsCommand;
 import net.vorplex.core.towny.plotvouchers.GiveCommand;
 import net.vorplex.core.towny.plotvouchers.PlayerInteractListener;
+import net.vorplex.core.towny.toomanytourneys.TMTCommands;
+import net.vorplex.core.towny.toomanytourneys.TMTUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -86,6 +88,12 @@ public class VorplexTownyCore extends JavaPlugin {
             getComponentLogger().info(Component.text("ChatShare Detected!").color(NamedTextColor.GREEN));
             ChatShareHook.setup(Bukkit.getPluginManager().getPlugin("ChatShare"));
         }
+        if (Bukkit.getPluginManager().getPlugin("ProtocolLib") == null) {
+            getComponentLogger().error("ProtocolLib has not been detected! TooManyTourneys Disabled");
+        } else {
+            getComponentLogger().info(Component.text("ProtocolLib Detected!").color(NamedTextColor.GREEN));
+            TMTUtils.setup();
+        }
 
         LoadLeaderboardSigns();
 
@@ -100,6 +108,8 @@ public class VorplexTownyCore extends JavaPlugin {
             commands.registrar().register(NationChatCommand.COMMAND_NODE, List.of("nc", "chatnation"));
             commands.registrar().register(TownSpyCommand.COMMAND_NODE, List.of("spytc", "spytown"));
             commands.registrar().register(NationSpyCommand.COMMAND_NODE, List.of("spync", "spynation"));
+            if (TMTUtils.isEnabled())
+                commands.registrar().register(TMTCommands.COMMAND_NODE, List.of("tmt", "tourneytoggle"));
         });
         getComponentLogger().info(Component.text("Registered Commands!").color(NamedTextColor.GREEN));
 

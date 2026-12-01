@@ -6,6 +6,8 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.vorplex.core.towny.VorplexTownyCore;
+import net.vorplex.core.towny.toomanytourneys.TMTListeners;
+import net.vorplex.core.towny.toomanytourneys.TMTUtils;
 
 public class ReloadCommand {
 
@@ -18,6 +20,7 @@ public class ReloadCommand {
     {
         VorplexTownyCore.getInstance().reloadConfig();
         ChatUtils.loadFormats();
+        TMTUtils.loadConfig();
 
         return Command.SINGLE_SUCCESS;
     }

@@ -15,11 +15,11 @@ public class AsyncChatListener implements Listener {
         if (ChatUtils.isTownChatOn(player)){
             event.viewers().clear();
             event.setCancelled(true);
-            ChatUtils.sendTownChat(player, PlainTextComponentSerializer.plainText().serialize(event.originalMessage()));
+            ChatUtils.sendTownChat(player, PlainTextComponentSerializer.plainText().serialize(event.message()));
         } else if (ChatUtils.isNationChatOn(player)){
             event.viewers().clear();
             event.setCancelled(true);
-            ChatUtils.sendNationChat(player, PlainTextComponentSerializer.plainText().serialize(event.originalMessage()));
+            ChatUtils.sendNationChat(player, PlainTextComponentSerializer.plainText().serialize(event.message()));
         }
     }
 }

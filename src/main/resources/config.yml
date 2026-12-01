@@ -13,4 +13,13 @@ chat_formats:
   town_chat: "<gray>[<b><yellow><town><gray></b>] <yellow><title><rank><sender><gray>: <yellow><message>"
   nation_chat: "<gray>[<b><aqua><nation>-<town></b><gray>] <aqua><title><rank><sender><gray>: <aqua><message>"
   spy_chat_prefix: "<red>spy <gray>| "
-  
+
+too_many_tourneys:
+  # Put this at the START of every line (including blank lines) of any plugin message
+  # you want players to be able to hide with /toggletourneys.
+  # Example (PyroFarming / PyroFishingPro messages):
+  # Message:
+  #   - '[TMT]'
+  #   - '[TMT]Started: {name}'
+  #   - '[TMT]Time Left: {time}'
+  marker: "[TMT]"
